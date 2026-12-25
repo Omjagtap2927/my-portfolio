@@ -23,6 +23,7 @@ const projectsData: Project[] = [
     title: 'Hospital Management System',
     description: 'A PHP and MySQL web application with patient, doctor, and admin modules for managing hospital appointments and records.',
     image: 'project-1',
+    imageUrl: '/projects/hospital-management.jpg',
     github_url: 'https://github.com/Omjagtap2927/Hospital-Management-System',
     tags: ['PHP', 'MySQL', 'Bootstrap'],
   },
@@ -30,6 +31,7 @@ const projectsData: Project[] = [
     title: 'Budget Buddy',
     description: 'A responsive personal finance app for tracking income and expenses, managing budgets and savings goals, and reviewing analytics.',
     image: 'project-3',
+    imageUrl: '/projects/budget-buddy.jpg',
     live_url: 'https://budget-buddy-ruddy-eight.vercel.app/login',
     github_url: 'https://github.com/Omjagtap2927/Budget-Buddy',
     tags: ['React', 'Supabase', 'Tailwind CSS', 'Recharts'],
@@ -38,6 +40,7 @@ const projectsData: Project[] = [
     title: 'Tiles Studio',
     description: 'A web-based project for online shopping of tiles and home décor products, developed using PHP, HTML, CSS, JavaScript, and a MySQL backend.',
     image: 'project-3',
+    imageUrl: '/projects/tiles-studio.jpg',
     github_url: 'https://github.com/Omjagtap2927/THE-TILES-STUDIO',
     tags: ['PHP', 'HTML/CSS', 'JavaScript', 'MySQL'],
   },
@@ -45,6 +48,7 @@ const projectsData: Project[] = [
     title: 'Research AI Agent',
     description: 'A Streamlit research assistant that searches multiple sources, cross-checks claims, and creates cited research briefs or video scripts.',
     image: 'project-2',
+    imageUrl: '/projects/research-ai-agent.jpg',
     live_url: 'https://research-ai-by-omj.streamlit.app/',
     github_url: 'https://github.com/Omjagtap2927/Research-AI-Agent',
     tags: ['Python', 'Streamlit', 'AI', 'LangChain'],
@@ -53,12 +57,14 @@ const projectsData: Project[] = [
     title: 'Online Examination System',
     description: 'A web-based platform developed using Python and the Django framework, with SQLite as the backend, allowing colleges to conduct online exams.',
     image: 'project-2',
+    imageUrl: '/projects/online-examination.jpg',
     tags: ['Python', 'Django', 'SQLite'],
   },
   {
     title: 'Game Development',
     description: 'Developed 15+ games using Unity Engine, focusing on gameplay mechanics, user interface design, and performance optimization for GameCloud Technology Pvt. Ltd.',
     image: 'project-2',
+    imageUrl: '/projects/game-development.jpg',
     tags: ['Unity', 'Game Development'],
   },
 ];
@@ -85,18 +91,19 @@ export function Projects() {
           <CarouselContent>
             {projectsData.map((project, index) => {
               const projectImage = PlaceHolderImages.find((p) => p.id === project.image);
+              const imageUrl = project.imageUrl ?? projectImage?.imageUrl;
               return (
                 <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
                   <div className="p-1 h-full">
                     <Card className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full">
                       <div className="relative h-60 w-full">
-                        {projectImage && (
+                        {imageUrl && (
                           <Image
-                            src={projectImage.imageUrl}
+                            src={imageUrl}
                             alt={project.title}
                             fill
                             className="object-cover"
-                            data-ai-hint={projectImage.imageHint}
+                            data-ai-hint={projectImage?.imageHint}
                           />
                         )}
                       </div>
