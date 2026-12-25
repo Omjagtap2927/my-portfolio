@@ -12,6 +12,7 @@ A personal portfolio website showcasing my work, background, and technical inter
 - **Skills:** programming languages, frameworks, databases, tools, and AI platforms.
 - **Certifications:** training and professional credentials.
 - **Contact:** a form that sends messages through a server-side email endpoint.
+- **Analytics:** page-view tracking through Vercel Web Analytics.
 - **Interface:** responsive layout, light/dark themes, carousels, and custom interactions.
 
 ## Tech stack
@@ -20,6 +21,7 @@ A personal portfolio website showcasing my work, background, and technical inter
 - Tailwind CSS, Radix UI, and Lucide icons
 - Nodemailer for the contact form's Gmail transport
 - Genkit and Google AI packages for AI development
+- Vercel Web Analytics
 - Vercel for deployment
 
 ## Run locally

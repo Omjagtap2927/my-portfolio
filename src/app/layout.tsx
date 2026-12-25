@@ -3,6 +3,7 @@ import {Toaster} from '@/components/ui/toaster';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { CustomCursor } from '@/components/common/custom-cursor';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'Omkar Jagtap | Software Developer',
@@ -40,6 +41,7 @@ export default function RootLayout({
           {children}
           <Toaster />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
