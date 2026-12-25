@@ -1,0 +1,122 @@
+'use client';
+
+import type { Project } from '@/lib/types';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
+import { ExternalLink } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import { useRef } from 'react';
+
+const projectsData: Project[] = [
+  {
+    title: 'E-Health Care',
+    description: 'A web-based project built using PHP, HTML, CSS, and MySQL to provide an online appointment booking facility for patients.',
+    image: 'project-1',
+    tags: ['PHP', 'HTML', 'CSS', 'MySQL'],
+  },
+  {
+    title: 'Expense Manager Application',
+    description: 'An Android application built using Android Studio, Java, and Firebase, allowing users to track daily expenses and generate reports using graphs.',
+    image: 'project-4',
+    tags: ['Android', 'Java', 'Firebase'],
+  },
+  {
+    title: 'Tiles Studio',
+    description: 'A web-based project for online shopping of tiles and home décor products, developed using PHP, HTML, CSS, JavaScript, and a MySQL backend.',
+    image: 'project-3',
+    tags: ['PHP', 'HTML/CSS', 'JavaScript', 'MySQL'],
+  },
+  {
+    title: 'Online Examination System',
+    description: 'A web-based platform developed using Python and the Django framework, with SQLite as the backend, allowing colleges to conduct online exams.',
+    image: 'project-2',
+    tags: ['Python', 'Django', 'SQLite'],
+  },
+  {
+    title: 'Game Development',
+    description: 'Developed 15+ games using Unity Engine, focusing on gameplay mechanics, user interface design, and performance optimization for GameCloud Technology Pvt. Ltd.',
+    image: 'project-2',
+    tags: ['Unity', 'Game Development'],
+  },
+];
+
+export function Projects() {
+  const plugin = useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
+  return (
+    <section id="projects" className="w-full py-20 md:py-32">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="space-y-4 text-center mb-12">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">My Projects</h2>
+          <p className="max-w-2xl mx-auto text-muted-foreground">
+            Here are some of the projects I'm proud to have worked on. Each one represents a unique challenge and a learning opportunity.
+          </p>
+        </div>
+        <Carousel
+          plugins={[plugin.current]}
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          className="w-full max-w-sm md:max-w-3xl lg:max-w-6xl mx-auto"
+        >
+          <CarouselContent>
+            {projectsData.map((project, index) => {
+              const projectImage = PlaceHolderImages.find((p) => p.id === project.image);
+              return (
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <Card className="overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300 flex flex-col h-full">
+                      <div className="relative h-60 w-full">
+                        {projectImage && (
+                          <Image
+                            src={projectImage.imageUrl}
+                            alt={project.title}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={projectImage.imageHint}
+                          />
+                        )}
+                      </div>
+                      <CardContent className="p-6 flex-grow flex flex-col">
+                        <h3 className="font-headline text-xl font-bold mb-2">{project.title}</h3>
+                        <p className="text-muted-foreground mb-4 text-sm flex-grow">{project.description}</p>
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {project.tags.map((tag) => (
+                            <Badge key={tag} variant="secondary">{tag}</Badge>
+
+                          ))}
+                        </div>
+                        <div className="flex gap-4 mt-auto">
+                          {project.live_url && (
+                            <Button asChild variant="outline">
+                              <Link href={project.live_url} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="mr-2 h-4 w-4" /> Live Demo
+                              </Link>
+                            </Button>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              );
+            })}
+          </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
+        </Carousel>
+      </div>
+    </section>
+  );
+}
