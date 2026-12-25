@@ -5,7 +5,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import {
@@ -20,22 +20,34 @@ import { useRef } from 'react';
 
 const projectsData: Project[] = [
   {
-    title: 'E-Health Care',
-    description: 'A web-based project built using PHP, HTML, CSS, and MySQL to provide an online appointment booking facility for patients.',
+    title: 'Hospital Management System',
+    description: 'A PHP and MySQL web application with patient, doctor, and admin modules for managing hospital appointments and records.',
     image: 'project-1',
-    tags: ['PHP', 'HTML', 'CSS', 'MySQL'],
+    github_url: 'https://github.com/Omjagtap2927/Hospital-Management-System',
+    tags: ['PHP', 'MySQL', 'Bootstrap'],
   },
   {
-    title: 'Expense Manager Application',
-    description: 'An Android application built using Android Studio, Java, and Firebase, allowing users to track daily expenses and generate reports using graphs.',
-    image: 'project-4',
-    tags: ['Android', 'Java', 'Firebase'],
+    title: 'Budget Buddy',
+    description: 'A responsive personal finance app for tracking income and expenses, managing budgets and savings goals, and reviewing analytics.',
+    image: 'project-3',
+    live_url: 'https://budget-buddy-ruddy-eight.vercel.app/login',
+    github_url: 'https://github.com/Omjagtap2927/Budget-Buddy',
+    tags: ['React', 'Supabase', 'Tailwind CSS', 'Recharts'],
   },
   {
     title: 'Tiles Studio',
     description: 'A web-based project for online shopping of tiles and home décor products, developed using PHP, HTML, CSS, JavaScript, and a MySQL backend.',
     image: 'project-3',
+    github_url: 'https://github.com/Omjagtap2927/THE-TILES-STUDIO',
     tags: ['PHP', 'HTML/CSS', 'JavaScript', 'MySQL'],
+  },
+  {
+    title: 'Research AI Agent',
+    description: 'A Streamlit research assistant that searches multiple sources, cross-checks claims, and creates cited research briefs or video scripts.',
+    image: 'project-2',
+    live_url: 'https://research-ai-by-omj.streamlit.app/',
+    github_url: 'https://github.com/Omjagtap2927/Research-AI-Agent',
+    tags: ['Python', 'Streamlit', 'AI', 'LangChain'],
   },
   {
     title: 'Online Examination System',
@@ -97,7 +109,14 @@ export function Projects() {
 
                           ))}
                         </div>
-                        <div className="flex gap-4 mt-auto">
+                        <div className="flex flex-wrap gap-3 mt-auto">
+                          {project.github_url && (
+                            <Button asChild variant="outline">
+                              <Link href={project.github_url} target="_blank" rel="noopener noreferrer">
+                                <Github className="mr-2 h-4 w-4" /> GitHub
+                              </Link>
+                            </Button>
+                          )}
                           {project.live_url && (
                             <Button asChild variant="outline">
                               <Link href={project.live_url} target="_blank" rel="noopener noreferrer">
